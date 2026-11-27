@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NaviPrism is a benchmark for checking whether navigation agents fulfill the requirements in an instruction.">
+<title>NaviPrism · Diagnosing Instruction Following in Vision-and-Language Navigation</title>
+<style>
+:root{--bg:#f8f9f6;--ink:#192526;--muted:#536264;--line:#d7e0dc;--accent:#12564b;--wash:#e8f0eb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.22em}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #278772;outline-offset:3px}.wrap{width:min(1100px,calc(100% - 56px));margin-inline:auto}.bar{border-bottom:1px solid var(--line);background:var(--white)}nav{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:16px}nav div{display:flex;gap:22px}nav a{text-decoration:none}.brand{color:var(--ink);font-weight:800;font-size:1.3rem;letter-spacing:-.035em}.brand span{font:700 .68rem system-ui;color:var(--accent);letter-spacing:.03em;border:1px solid var(--line);padding:3px 6px;border-radius:4px;vertical-align:middle}.hero{padding:68px 0 40px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.73rem;font-weight:750;color:var(--accent);margin:0 0 10px}h1,h2,h3,p,figure{margin-top:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(2.6rem,7vw,5.6rem);margin-bottom:18px}h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:12px}.lede,.intro{max-width:680px;color:var(--muted)}.lede{font-size:clamp(1.05rem,2.1vw,1.26rem);margin-bottom:25px}.actions{display:flex;flex-wrap:wrap;gap:10px}.button{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:9px 14px;text-decoration:none;font-weight:650;background:var(--white)}.button:hover{border-color:var(--accent)}.primary{color:var(--white);background:var(--accent);border-color:var(--accent)}.stats,.concepts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stats{margin:38px 0 0;border-block:1px solid var(--line);padding:17px 0}.stats dt{font-size:1.6rem;font-weight:760;color:var(--accent)}dd{margin:0;color:var(--muted)}.stats dd{font-size:.85rem}.section{padding:38px 0 42px;border-bottom:1px solid var(--line);scroll-margin-top:16px}.paper-figure{margin:22px 0 18px;border:1px solid var(--line);background:var(--white);border-radius:8px;overflow:hidden}.paper-figure img{display:block;width:100%;height:auto}.paper-figure figcaption{border-top:1px solid var(--line);padding:10px 15px;font-size:.88rem;color:var(--muted)}.concepts{grid-template-columns:repeat(3,1fr);margin:24px 0 0}.concepts div{border-left:2px solid #94b6a9;padding-left:12px}.concepts dt,.release dt{font-weight:750}.concepts dd{font-size:.9rem}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.filters label{display:grid;gap:4px;font-size:.85rem;font-weight:650}.filters input,.filters select{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--white);font:inherit;color:var(--ink)}.count,.note{color:var(--muted);font-size:.88rem}.count{margin:10px 0}.episodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.episode{border:1px solid var(--line);border-radius:8px;background:var(--white);padding:16px;display:flex;flex-direction:column;align-items:flex-start}.episode h3{margin:0 0 6px}.episode .instruction{font-size:.92rem;color:var(--muted);flex:1}.episode .eyebrow{margin-bottom:6px}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 13px;padding:0;list-style:none}.tags li{background:var(--wash);color:var(--accent);border-radius:4px;padding:1px 6px;font-size:.75rem}.release{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.release div{border-top:1px solid var(--line);padding-top:8px}.footer{padding:20px 0;display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted)}.skip{position:absolute;transform:translateY(-200%);background:#fff;padding:8px;z-index:2}.skip:focus{transform:translateY(0)}
+@media(max-width:740px){.wrap{width:calc(100% - 32px)}.hero{padding-top:42px}.episodes{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.concepts{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+@media(max-width:395px){nav div{gap:10px}nav a{font-size:.82rem}.release{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.placeholder{margin:16px 0;padding:14px 16px;border:1px dashed var(--line);border-radius:6px;background:var(--white);color:var(--muted)}.placeholder strong{color:var(--ink)}.placeholder p{margin:2px 0 0;font-size:.9rem}
+@media(max-width:480px){nav{flex-wrap:wrap;gap:4px;padding:10px 0}nav div{flex-wrap:wrap;column-gap:14px;row-gap:4px}}
+
+.case-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.case-list button{border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink);padding:10px;text-align:left;font:inherit;cursor:pointer}
+.case-list button[aria-pressed="true"]{background:var(--wash);border-color:var(--accent)}
+.case-list button small{display:block;color:var(--muted)}.case-list button:focus-visible{outline:3px solid #278772;outline-offset:2px}
+.demo{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;padding:22px;background:var(--white);border:1px solid var(--line);border-radius:8px}
+.demo h3{margin-bottom:6px}.demo figure{min-width:0;margin:0}
+.demo canvas{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.demo figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px}
+.key{display:inline-flex;gap:6px;align-items:center}.key::before{content:"";width:18px;border-top:3px solid #12564b}.key.reference::before{border-top:3px dashed #62799e}.key.target::before{height:8px;background:#f5e6ca;border:1px solid #a7631b}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.controls label{display:inline-flex;align-items:center;gap:8px}.controls input{accent-color:var(--accent)}
+.verdict{margin:14px 0}.verdict div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.verdict dd{font-weight:700;white-space:nowrap}.verdict dd[data-state="pass"]{color:var(--accent)}.verdict dd[data-state="fail"]{color:#a52a30}
+@media(max-width:740px){.demo{grid-template-columns:1fr;padding:14px;gap:14px}.case-list{grid-template-columns:repeat(2,1fr)}}
+
+.scoreboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.scoreboard-preview{display:block;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);text-decoration:none}
+.scoreboard-preview:hover{border-color:var(--accent);box-shadow:0 4px 14px #19252614}
+.scoreboard-preview img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#0e1114}
+.scoreboard-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;font-size:.9rem;font-weight:650}
+.scoreboard-caption span{color:var(--accent)}
+.scoreboard-action{margin-top:24px}
+@media(max-width:600px){.scoreboard-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="replays/gallery.css?v=inline-1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><nav class="wrap" aria-label="Main">
+<a class="brand" href="#">NaviPrism <span>v1.0</span></a>
+<div><a href="#benchmark">Benchmark</a><a href="#explore">Case demos</a><a href="#model-replays">Model replays</a><a href="#model-scoreboard">Model scoreboard</a><a href="../../">About the author ↗</a></div>
+</nav></header>
+<main id="main">
+<section class="wrap hero">
+<div class="eyebrow">A vision-and-language navigation benchmark</div>
+<h1>Within Three Meters.<br>Is That Success?</h1>
+<p class="lede">NaviPrism evaluates how well navigation agents follow instructions, from the route they take to where they stop.</p>
+<div class="actions"><a class="button primary" href="#explore">Explore four cases <span aria-hidden="true">↓</span></a><a class="button" href="#model-scoreboard">See model results <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/lighthqg/NavProbe">Code on GitHub <span aria-hidden="true">↗</span></a></div>
+<dl class="stats"><div><dt>500</dt><dd>Whole instructions</dd></div><div><dt>1,702</dt><dd>Whole Judgements</dd></div><div><dt>885</dt><dd>Eligible Micro tasks</dd></div><div><dt>11</dt><dd>Unseen scenes</dd></div></dl>
+</section>
+<section class="wrap section" id="benchmark">
+<p class="eyebrow">Benchmark</p>
+<h2>How NaviPrism scores a run</h2>
+<p class="intro">An agent can stop within three meters of the goal and still miss a doorway the instruction asked it to cross. NaviPrism reports conventional navigation scores alongside the results for each requirement.</p>
+
+<dl class="concepts"><div><dt>Whole</dt><dd>The original instruction and starting pose.</dd></div><div><dt>Judgement</dt><dd>An executable check for a grounded requirement, such as crossing the specified opening or stopping by the correct object.</dd></div><div><dt>Micro</dt><dd>A self-contained fragment of the instruction, evaluated from a validated reset pose using the matching Judgements.</dd></div></dl>
+</section>
+<section class="wrap section" id="explore">
+<h2>What did the agent actually do?</h2>
+<p class="intro">Four real runs, shown on schematic floor plans. Each diagram highlights the specific requirement that explains the score.</p>
+<div class="case-list" role="group" aria-label="Choose a case">
+<button type="button" aria-pressed="true">Entered the wrong room<small>SR 1 · Failed</small></button>
+<button type="button" aria-pressed="false">Stopped before the arch<small>nDTW 0.920 · Failed</small></button>
+<button type="button" aria-pressed="false">Reached the right side of the table<small>nDTW 0.738 · Perfect</small></button>
+<button type="button" aria-pressed="false">Stopped inside the requested room<small>SR 0 · Perfect</small></button>
+</div>
+<div class="demo">
+<div aria-live="polite">
+<p class="eyebrow" id="source"></p>
+<h3 id="case-title"></h3>
+<p id="instruction"></p>
+<dl class="verdict">
+<div><dt>Endpoint success (SR)</dt><dd id="sr"></dd></div>
+<div><dt>Path similarity (nDTW)</dt><dd id="ndtw"></dd></div>
+<div><dt>NaviPrism outcome</dt><dd id="grade"></dd></div>
+</dl>
+<p id="finding"></p>
+</div>
+<figure>
+<canvas id="map" width="700" height="420" role="img" aria-label="Illustrative navigation diagram"></canvas>
+<figcaption class="note"><span class="key">Agent</span><span class="key reference">Reference route</span><span class="key target">Requested stop area</span></figcaption>
+<div class="controls">
+<label>Agent route <input id="progress" type="range" min="0" max="100" value="100" aria-label="Agent route progress"></label>
+<label><input id="reference" type="checkbox" checked> Show reference</label>
+</div>
+</figure>
+</div>
+</section>
+<section class="wrap section" id="model-replays" data-replay-gallery>
+<h2>Model replays</h2>
+<p class="intro">Browse 325 scored runs across 13 models. Each replay shows the agent’s camera view, trajectory, and Judgement map.</p>
+<div class="controls">
+<label>Model<select data-replay="model"></select></label>
+<label>Task<select data-replay="scope"><option value="">All tasks</option><option>Whole</option><option>Micro</option></select></label>
+<label>Grade<select data-replay="grade"><option value="">All grades</option><option>Perfect</option><option>Bad</option><option>Failed</option></select></label>
+<label>Endpoint success<select data-replay="sr"><option value="">Any</option><option value="1">SR 1</option><option value="0">SR 0</option></select></label>
+</div>
+<section class="score" data-replay="score" aria-label="Full evaluation scorecard"></section>
+<p data-replay="count" aria-live="polite"></p>
+<div class="gallery"><nav data-replay="runs" aria-label="Selected runs"></nav><article data-replay="detail"></article></div>
+<p class="note">Replays rendered in Habitat using Matterport3D scenes for non-commercial academic research.</p>
+</section>
+<section class="wrap section" id="model-scoreboard" aria-labelledby="model-scoreboard-title">
+<h2 id="model-scoreboard-title">Model Scoreboard</h2>
+<p class="intro">Each scorecard shows which parts of an instruction the model completed and how those results compare with conventional navigation scores. The panels below show an example from DualVLN.</p>
+<div class="scoreboard-grid">
+<a class="scoreboard-preview" href="scorecards/previews/overview.webp" aria-label="Open the full-size overview preview">
+<img src="scorecards/previews/overview.webp" width="1600" height="821" loading="lazy" decoding="async" alt="DualVLN summary showing conventional metrics, NaviPrism outcomes, and collision rate.">
+<div class="scoreboard-caption">Scorecard overview <span aria-hidden="true">↗</span></div>
+</a>
+<a class="scoreboard-preview" href="scorecards/previews/metrics.webp" aria-label="Open the full-size navigation metrics preview">
+<img src="scorecards/previews/metrics.webp" width="1600" height="984" loading="lazy" decoding="async" alt="DualVLN outcome tables and charts comparing SR and nDTW with Perfect, Bad, and Failed grades.">
+<div class="scoreboard-caption">Navigation metrics and outcomes <span aria-hidden="true">↗</span></div>
+</a>
+<a class="scoreboard-preview" href="scorecards/previews/judgements.webp" aria-label="Open the full-size Judgements preview">
+<img src="scorecards/previews/judgements.webp" width="1600" height="1059" loading="lazy" decoding="async" alt="DualVLN results by Judgement position and paired Whole and Micro outcome matrices.">
+<div class="scoreboard-caption">Judgements and Whole–Micro comparisons <span aria-hidden="true">↗</span></div>
+</a>
+<a class="scoreboard-preview" href="scorecards/previews/operators.webp" aria-label="Open the full-size results by requirement preview">
+<img src="scorecards/previews/operators.webp" width="1600" height="1059" loading="lazy" decoding="async" alt="DualVLN pass rates and counts for individual requirement types, including turns and door crossings.">
+<div class="scoreboard-caption">Results by requirement <span aria-hidden="true">↗</span></div>
+</a>
+</div>
+<div class="scoreboard-action"><a class="button primary" href="scorecards/">View all 13 scorecards <span aria-hidden="true">→</span></a></div>
+</section>
+</main>
+<footer class="wrap footer"><span>NaviPrism · Academic benchmark · <a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Matterport3D academic-use terms</a></span><a href="#main">Back to top ↑</a></footer>
+<script>
+const cases = [
+  {
+    model: "g3D-LF", episode: 1077, title: "One hallway leads to two different rooms",
+    instruction: "Leave the kitchen, go around the stairwell, and enter the laundry room.",
+    sr: 1, ndtw: "0.917", grade: "Failed",
+    finding: "The agent left the kitchen as instructed, then went into the bathroom. Its stop was 1.23 m from the reference goal, inside the 3 m success radius. The laundry-room entry check failed.",
+    rooms: [[45,47,205,174,"Kitchen"],[147,221,396,116,""],[391,76,152,145,""],[543,221,119,116,""]],
+    furniture: [[248,229,102,26,"Stairwell"]],
+    walls: [
+      [[147,221],[147,337],[543,337]],
+      [[391,221],[446,221]], [[496,221],[543,221],[543,258]], [[543,313],[543,337]]
+    ],
+    target: [393,78,148,141,"Laundry room"],
+    otherRoom: [545,223,115,112,"Bathroom"],
+    agent: [[114,130],[157,185],[184,271],[310,286],[455,286],[527,286],[604,286]],
+    radius: 171,
+    reference: [[114,130],[157,185],[184,271],[310,277],[465,278],[469,218],[495,198]],
+    stopLabel: [603,314]
+  },
+  {
+    model: "LightNav-0", episode: 1004, title: "The agent never crossed the arch",
+    instruction: "Cross the stone archway and stop just beyond it.",
+    sr: 1, ndtw: "0.920", grade: "Failed",
+    finding: "The agent followed nearly the same route but stopped on the kitchen side. The instruction required both crossing the arch and stopping beyond it.",
+    rooms: [[47,94,385,252,"Kitchen"],[432,147,220,199,"Hall"]],
+    furniture: [[95,143,200,54,"Island"],[95,277,200,49,"Island"]],
+    walls: [[[432,147],[432,215]],[[432,281],[432,346]]],
+    gate: [[432,215],[432,281]],
+    target: [444,214,146,67,"Stop beyond arch"],
+    agent: [[72,235],[282,235],[350,235],[388,249]],
+    reference: [[72,235],[282,235],[350,235],[384,257],[501,257]],
+    stopLabel: [346,293]
+  },
+  {
+    model: "StreamVLN", episode: 903, title: "Two paths reach the requested side",
+    instruction: "Cross the patio. Stop on the far side of the white table, facing the yard and brick wall.",
+    sr: 1, ndtw: "0.738", grade: "Perfect",
+    finding: "The model crossed the patio and stopped on the far side of the table, facing the yard and brick wall. Both requirements passed despite the difference in route.",
+    rooms: [[47,115,605,236,"Patio"]],
+    furniture: [[387,194,118,67,"White table"]],
+    walls: [[[377,104],[616,104]]],
+    target: [373,126,183,63,"Far side of table"],
+    labels: [["Yard and brick wall",494,82]],
+    agent: [[82,298],[211,298],[367,286],[525,291],[529,178],[485,177]],
+    reference: [[82,298],[119,205],[230,166],[348,165],[426,173]],
+    heading: [[485,176],[485,155]],
+    stopLabel: [578,176]
+  },
+  {
+    model: "ETPNav", episode: 1215, title: "A valid stop outside the 3 m radius",
+    instruction: "Enter the room next to the stairs and stop inside.",
+    sr: 0, ndtw: "Unavailable", grade: "Perfect",
+    finding: "The agent stopped inside the requested room and all three requirements passed. Its stop was 3.53 m from the official goal, beyond the 3 m SR threshold.",
+    rooms: [[52,231,224,112,"Corridor"],[276,126,368,217,"Room next to stairs"]],
+    furniture: [[121,142,120,61,"Stairs"]],
+    walls: [[[276,126],[276,245]],[[276,303],[276,343]]],
+    target: [278,128,364,213,"Room next to stairs"],
+    radius: 158,
+    agent: [[84,301],[158,301],[237,272],[313,272],[349,258]],
+    reference: [[84,301],[158,301],[237,272],[313,272],[409,250],[535,239]],
+    stopLabel: [337,298]
+  }
+];
+
+const buttons = [...document.querySelectorAll(".case-list button")];
+const canvas = document.getElementById("map");
+const context = canvas.getContext("2d");
+const progress = document.getElementById("progress");
+const reference = document.getElementById("reference");
+let selected = 0;
+
+function line(points, color, width, dash = []) {
+  context.beginPath();
+  context.moveTo(...points[0]);
+  for (const point of points.slice(1)) context.lineTo(...point);
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  context.setLineDash(dash);
+  context.stroke();
+  context.setLineDash([]);
+}
+
+function label(text, x, y, color = "#3d5156") {
+  context.fillStyle = color;
+  context.font = "600 17px system-ui, sans-serif";
+  context.textAlign = "center";
+  context.fillText(text, x, y);
+}
+
+function marker(point, color, radius) {
+  context.beginPath();
+  context.arc(...point, radius, 0, 2 * Math.PI);
+  context.fillStyle = color;
+  context.fill();
+}
+
+function routePrefix(points, fraction) {
+  const lengths = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
+  let remaining = fraction * lengths.reduce((total, length) => total + length, 0);
+  const prefix = [points[0]];
+  for (const [i, length] of lengths.entries()) {
+    if (remaining < length) {
+      const [x, y] = points[i];
+      const [nextX, nextY] = points[i + 1];
+      prefix.push([x + (nextX - x) * remaining / length, y + (nextY - y) * remaining / length]);
+      break;
+    }
+    prefix.push(points[i + 1]);
+    remaining -= length;
+  }
+  return prefix;
+}
+
+function drawMap() {
+  const example = cases[selected];
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  for (const [x, y, width, height, name] of example.rooms) {
+    context.fillStyle = "#fff";
+    context.fillRect(x, y, width, height);
+    context.strokeStyle = "#9aa8a7";
+    context.lineWidth = 2;
+    context.strokeRect(x, y, width, height);
+    if (name) label(name, x + width / 2, y + 26);
+  }
+  const [x, y, width, height, name] = example.target;
+  context.fillStyle = "#f5e6ca";
+  context.fillRect(x, y, width, height);
+  if (name) label(name, x + width / 2, y + 22, "#864807");
+  if (example.otherRoom) {
+    const [left, top, w, h, item] = example.otherRoom;
+    context.fillStyle = "#f5e4e1";
+    context.fillRect(left, top, w, h);
+    label(item, left + w / 2, top + 24, "#854340");
+  }
+  for (const [left, top, w, h, item] of example.furniture) {
+    context.fillStyle = "#e8efed";
+    context.fillRect(left, top, w, h);
+    label(item, left + w / 2, top + h / 2 + 6);
+  }
+  for (const [text, left, top] of example.labels ?? []) label(text, left, top);
+  if (example.radius) {
+    const [goalX, goalY] = example.reference.at(-1);
+    context.beginPath();
+    context.arc(goalX, goalY, example.radius, 0, 2 * Math.PI);
+    context.strokeStyle = "#7b6b9c";
+    context.lineWidth = 2;
+    context.setLineDash([5, 5]);
+    context.stroke();
+    context.setLineDash([]);
+    marker([goalX, goalY], "#7b6b9c", 7);
+    label("3 m SR radius", goalX, goalY - example.radius - 9, "#65527f");
+    label("Official goal", goalX, goalY + 26, "#65527f");
+  }
+  for (const wall of example.walls) line(wall, "#536264", 5);
+  if (example.gate) line(example.gate, "#a7631b", 7);
+  if (reference.checked) {
+    line(example.reference, "#62799e", 5, [8, 8]);
+    if (!example.radius) marker(example.reference.at(-1), "#62799e", 7);
+  }
+  const traveled = routePrefix(example.agent, Number(progress.value) / 100);
+  line(traveled, "#12564b", 6);
+  marker(example.agent[0], "#192526", 7);
+  marker(traveled.at(-1), "#12564b", 8);
+  label("Start", example.agent[0][0], example.agent[0][1] + 23);
+  if (progress.value === "100") {
+    label("Agent stop", ...example.stopLabel, "#12564b");
+    if (example.heading) {
+      const [tail, [tipX, tipY]] = example.heading;
+      line([tail, [tipX, tipY], [tipX - 8, tipY + 11]], "#12564b", 4);
+      line([[tipX, tipY], [tipX + 8, tipY + 11]], "#12564b", 4);
+    }
+  }
+}
+
+function selectCase(index) {
+  selected = index;
+  const {model, episode, title, instruction, sr, ndtw, grade, finding} = cases[index];
+  const values = {source: `${model} · Episode ${episode}`, "case-title": title, instruction, sr, ndtw, grade, finding};
+  for (const [id, value] of Object.entries(values)) document.getElementById(id).textContent = value;
+  document.getElementById("grade").dataset.state = grade === "Perfect" ? "pass" : "fail";
+  document.getElementById("sr").dataset.state = sr === 1 ? "pass" : "fail";
+  canvas.setAttribute("aria-label", `Illustrative route diagram. ${finding}`);
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  progress.value = "100";
+  drawMap();
+}
+
+buttons.forEach((button, i) => button.addEventListener("click", () => selectCase(i)));
+progress.addEventListener("input", drawMap);
+reference.addEventListener("change", drawMap);
+selectCase(0);
+</script>
+<script defer src="replays/data.js?v=spatial-referents-2"></script>
+<script defer src="replays/gallery.js?v=scorecards-2"></script>
+</body>
+</html>
