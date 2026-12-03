@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>NaviPrism · 人工盲评</title>
+  <link rel="stylesheet" href="review.css">
+  <script type="module" src="review.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="prism" aria-hidden="true">△</span> NaviPrism <span class="divider">/</span><span class="subbrand">人工盲评</span></div><span class="study-tag">50 条 Whole · 三档评级</span></header>
+  <main>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="welcome" class="welcome" hidden>
+      <p class="eyebrow">INDEPENDENT HUMAN REVIEW</p>
+      <h1>看执行，再给出你的判断。</h1>
+      <p class="lead">从网站 325 条公开执行中的 229 条 Whole 执行里，固定随机抽取 50 条。根据指令、视频和场景证据，独立选择 Perfect、Bad 或 Failed。</p>
+      <div class="welcome-grid">
+        <div class="panel"><h2>先评分，后对照</h2><p>评分期间不显示自动评级、SR 或判据的通过状态。完成全部 50 条并确认提交后，才显示逐条对照和统计结果。</p><p>每次选择都会保存在当前浏览器。再次使用同一评审代号可继续；换设备请先导出草稿。提交后评分锁定。</p><p class="muted">所有评审使用同一组案例。请勿在评分期间查看原网站的评级或与其他评审讨论答案。</p></div>
+        <form id="start-form" class="panel"><h2>开始或继续</h2><label for="reviewer">评审代号</label><input id="reviewer" name="reviewer" maxlength="60" placeholder="例如 XWY" required autocomplete="off"><p class="hint">填写便于你自己识别的代号即可，无需邮箱。</p><button id="start" class="primary" type="submit">开始评分</button><div class="import-line"><label class="file-button" for="import-file">导入已有评分文件</label><input type="file" id="import-file" accept="application/json,.json" hidden></div><p class="hint">评分保存在本机，不会自动上传。完成后请下载结果文件交回。</p></form>
+      </div>
+    </section>
+    <section id="workspace" hidden>
+      <div class="progress-heading"><div><p class="eyebrow" id="reviewer-label"></p><h1 id="case-title" tabindex="-1">案例 01 / 50</h1></div><div class="progress-side"><strong id="progress-text"></strong><span id="save-state" class="muted">已保存</span><button id="draft-export" class="text-button">导出草稿</button></div></div>
+      <progress id="progress" max="50" value="0" aria-label="评分进度"></progress>
+      <div class="review-grid">
+        <div class="evidence">
+          <section class="panel instruction-panel"><div class="section-head"><h2>导航指令</h2><span id="scope" class="tag"></span></div><p id="instruction" lang="en"></p></section>
+          <section class="panel video-panel"><div class="section-head"><h2>执行回放</h2><label class="speed-label">播放速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><video id="video" controls playsinline preload="metadata" aria-label="机器人视角与轨迹回放"></video><p id="media-error" class="error" hidden>视频加载失败，请重试。不要仅凭缺失的视频推测评级。</p><p class="hint">蓝线是专家参考路线，红线是实际执行；不要求复现参考路线。本轮只评 Whole 完整指令。可暂停、拖动进度条或减速查看。</p><button id="retry-video" class="text-button">重新加载视频</button></section>
+          <details class="panel geometry"><summary>查看场景与判据位置</summary><p class="hint">地图颜色区分空间或判据，不代表通过或失败。这里只展示判据定义，不展示自动判定。</p><a id="map-link" target="_blank" rel="noopener"><img id="map" loading="lazy" alt="本案例的场景几何与判据位置"></a><p id="map-error" class="error" hidden>场景图未能加载，请稍后重试。</p><ul id="requirements"></ul></details>
+        </div>
+        <aside class="panel scoring">
+          <h2>你的评级</h2><p class="muted">判断整次执行，不只看终点。</p>
+          <fieldset id="grade-options"><legend class="sr-only">选择评级</legend>
+            <label class="grade-card perfect"><input type="radio" name="grade" value="PERFECT"><span><strong>Perfect</strong><small>完成全部要求，路径效率合理。</small></span></label>
+            <label class="grade-card bad"><input type="radio" name="grade" value="BAD"><span><strong>Bad</strong><small>最终要求完成，但漏掉中间要求、明显低效，或仅属规定的终点近失。</small></span></label>
+            <label class="grade-card failed"><input type="radio" name="grade" value="FAILED"><span><strong>Failed</strong><small>最终要求未完成，且不符合近失例外。</small></span></label>
+          </fieldset>
+          <details class="rubric"><summary>完整评分口径</summary><p><b>Perfect：</b>所有必要 Judgements 通过，TPE ≥ 0.65；对应计分路径代价不超过到计分终点最短可行距离的约 1.54 倍。请结合路线证据判断效率。</p><p><b>Bad：</b>最终要求通过，但中间要求未完成或路径效率过低。另一个例外是实际 STOP 距指定房间边界尚差 ≤ 0.10 m，或距指定门洞穿越尚差 ≤ 0.20 m，且其余独立要求均通过。</p><p><b>Failed：</b>最终要求未完成，且不满足上述例外。视频结束本身不等于发出了 STOP；只有指令需要停止时，停止才是该要求的一部分。</p><p>最终要求指指令最后需要达到的状态或完成的动作，不等于距专家终点 3 m。证据不足或边界难判断时，请勾选“不确定”并说明。</p></details>
+          <label class="uncertainty"><input id="uncertain" type="checkbox"> 此评分不确定</label><label for="note">备注 <span class="muted">（可选）</span></label><textarea id="note" maxlength="2000" rows="3" placeholder="例如：未看清是否跨过门洞，或停止动作证据不足。"></textarea>
+          <div class="navigation"><button id="previous">上一条</button><button id="next" class="primary">下一条</button></div><button id="finish" class="finish" disabled>完成全部评分后查看结果</button><p class="hint">查看结果前可修改评分；提交后锁定。</p>
+        </aside>
+      </div>
+      <details class="panel case-navigation" open><summary>全部案例 <span class="muted">可跳转，未评分项会保留</span></summary><nav id="case-grid" aria-label="选择案例"></nav><p class="hint">✓ 已评分 · ? 不确定 · 数字为案例序号</p></details>
+    </section>
+    <section id="results" hidden>
+      <p class="eyebrow">REVIEW COMPLETE</p><h1>评分已锁定，查看对照结果。</h1><p id="result-subtitle" class="lead"></p>
+      <div id="metrics" class="metrics"></div>
+      <div class="panel"><h2>保存你的结果</h2><p>结果尚未自动上传。请下载 JSON 文件交回，CSV 可用于查看或汇总。</p><div class="actions"><button id="json-export" class="primary">下载结果 JSON</button><button id="csv-export">下载结果 CSV</button><button id="retry-results" hidden>重新加载自动结果</button></div></div>
+      <div id="comparison" hidden><div class="panel"><h2>评级对照矩阵</h2><p class="muted">行：你的评级；列：网站自动评级。数字为执行条数。</p><div id="matrix" class="table-wrap"></div></div>
+      <div class="panel"><div class="section-head"><h2>逐条对照</h2><label><input id="only-differences" type="checkbox"> 只看不一致</label></div><div id="result-list"></div></div>
+      <details class="panel"><summary>统计方法与范围</summary><p>评级顺序为 Failed &lt; Bad &lt; Perfect。Spearman ρ 使用平均秩处理并列等级；Cohen’s κ 不加权。常数评分可能导致相关系数或 κ 无法定义，显示为“不可计算”，不会填成 0。</p><p>统计包含全部 50 个暂定评级，并单独报告“不确定”数量。不确定标记不会自动剔除样本。结果只描述这 50 条公开展示案例，不能直接视为整个 benchmark 的无偏准确率；自动结果也不是人工真值。</p><p>每条执行作为一个观测。同一 episode 可能来自不同模型，不据此提供独立同分布假设下的显著性结论。</p><p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html" target="_blank" rel="noopener">Spearman ρ</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html" target="_blank" rel="noopener">Cohen’s κ</a></p><code id="study-id"></code></details></div>
+    </section>
+    <p id="loading">正在加载固定抽样案例…</p>
+  </main>
+  <dialog id="submit-dialog"><h2>确认提交这 50 条评分？</h2><p>提交后立即锁定评分，再显示自动结果。请在揭晓前完成所有修改。</p><p id="confirm-summary"></p><div class="actions"><button id="cancel-submit">继续检查</button><button id="confirm-submit" class="primary">锁定评分并查看结果</button></div></dialog>
+  <footer>独立判断 · 完整记录 · 完成后对照</footer>
+</body>
+</html>

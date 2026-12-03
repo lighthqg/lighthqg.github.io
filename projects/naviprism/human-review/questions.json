@@ -1,0 +1,1175 @@
+{
+  "studyId": "naviprism-whole-50-v1-1217209755e9",
+  "version": 1,
+  "sampleSize": 50,
+  "populationSize": 229,
+  "gallerySize": 325,
+  "seed": "naviprism-human-review-whole-857-20261203-v1",
+  "sourceSha256": "602ba2bbb3bca50bdaaf98fb759abc5249ff48c9c31d374775361fa65ab0fbe1",
+  "sampleSha256": "1217209755e99f50c3f35cac06a777e6e5280dcd66fd6bd744526eca01cb2fd8",
+  "referenceGradesSha256": "8eaa31f89e5c04b6a91282df3855dbfa546eea959ecf9427301ff53816b7149d",
+  "sourceUrl": "https://lighthqg.github.io/projects/naviprism/",
+  "sampling": "SHA-256 seeded ordering without replacement; no outcome-based selection",
+  "ratingUnit": "one complete Whole run",
+  "gradeOrder": [
+    "FAILED",
+    "BAD",
+    "PERFECT"
+  ],
+  "cases": [
+    {
+      "caseId": "R01",
+      "scope": "WHOLE",
+      "instruction": "Pass the clock on your right, and keep walking straight. Make a right turn at the first right corner. Make another right at the next right corner that has a white cabinet on its right. Stop inside the room.",
+      "video": "../replays/media/g3dlf/628_whole.mp4",
+      "map": "../replays/judgements/g3dlf/628_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Pass the full physical clock while walking west along the hall, keeping the clock on the right. Clear its west edge by 0.05 m within 1.5 m horizontal gap. The source begins alongside the clock; an already-past start does not count."
+        },
+        {
+          "id": "J2",
+          "text": "At the first right-hand hall opening, turn right into the adjoining hallway. Use its complete physical junction and the first effective local right turn, with a broad 3–180 degree allowance. A remote earlier turn or the later pantry turn does not count."
+        },
+        {
+          "id": "J3",
+          "text": "At the next right corner identified by the white cabinet, turn right and enter the pantry/kitchen room. Check the first effective local right turn in that full connector, with a broad 3–180 degree allowance. The cabinet identifies the corner; it adds no near or facing condition."
+        },
+        {
+          "id": "J4",
+          "text": "Issue STOP inside the pantry/kitchen room. Use the complete native room, with no extra cabinet distance, facing direction or previous judgement-score requirement."
+        }
+      ]
+    },
+    {
+      "caseId": "R02",
+      "scope": "WHOLE",
+      "instruction": "Walk into the house, and go through the kitchen. Leave the kitchen through the door on the right of the large black bookcase. Go down the stairs. Stop on the third stair from the top.",
+      "video": "../replays/media/astra/1038_whole.mp4",
+      "map": "../replays/judgements/astra/1038_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Move through the actual kitchen and fully leave it through the opening to the right of the large black bookcase. Right selects this door; it does not add a separate right-turn angle."
+        },
+        {
+          "id": "J2",
+          "text": "Actually descend selected basement flightFm1 from its upper landing and STOP within0.11m inXYZ of the expert-anchored third-stair-from-top destination. Exact tread count uses the stated expert-position assumption."
+        }
+      ]
+    },
+    {
+      "caseId": "R03",
+      "scope": "WHOLE",
+      "instruction": "Keeping the closed door to your rear, traverse the long carpet until you walk passed the stairway leading up. You will then catch a glimpse of some stairs leading down and towards the outside. Go on and head down all of these stairs. Once at the bottom of the stairs, hang a right. Twist to the right and traverse the next set of stairs.Traveling quickly forward until your reach your destination of the display case. Stop moving until you are told next where to go.",
+      "video": "../replays/media/navila/1689_whole.mp4",
+      "map": "../replays/judgements/navila/1689_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "At first departure keep the selected closed door behind; follow the marked hall carpet westward and pass the selected upward stairway. The referenced upward flight need not be traversed."
+        },
+        {
+          "id": "J2",
+          "text": "Finish the first descent to the outside-door intermediate return."
+        },
+        {
+          "id": "J3",
+          "text": "Make the rightward switchback at the intermediate return and advance east into the next flight."
+        },
+        {
+          "id": "J4",
+          "text": "Descend the complete next flight to the basement floor."
+        },
+        {
+          "id": "J5",
+          "text": "Stop within1.5m of the selected glass display case beneath the painting. This destination is scored independently of earlier criterion outcomes."
+        }
+      ]
+    },
+    {
+      "caseId": "R04",
+      "scope": "WHOLE",
+      "instruction": "Walk into the kitchen area around the central counter top with bar stools and along the wall with tall cabinet doors. Walk towards the stove and cappuccino machine and walk through the door in the corner. Walk past the dining table and stop on the other end of it.",
+      "video": "../replays/media/dualvln/1368_whole.mp4",
+      "map": "../replays/judgements/dualvln/1368_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Round the central island into the complete tall-cabinet-side aisle and continue along it for at least 1.16 m (half the measured cabinet-wall span). No fixed rotation angle or aisle exit is required."
+        },
+        {
+          "id": "J2",
+          "text": "Approach the actual stove and cappuccino machine by entering their complete west-side cooking aisle. Physical contact or facing a particular appliance is not required."
+        },
+        {
+          "id": "J3",
+          "text": "Walk fully through the actual corner doorway from the kitchen into the dining room."
+        },
+        {
+          "id": "J4",
+          "text": "Walk along either accessible side of the dining table toward its opposite end; a complete contiguous table-side segment is required. The following end-stop condition determines the destination."
+        },
+        {
+          "id": "J5",
+          "text": "STOP in the complete far-end neighbourhood of the dining table, on either accessible side. The end band extends 0.75 m along either side of the measured far-end plane and fills the local room width; no facing or forced overshoot."
+        }
+      ]
+    },
+    {
+      "caseId": "R05",
+      "scope": "WHOLE",
+      "instruction": "Put the stairs behind you, and walk through the door in front of you. Turn left, and walk through that door. Go straight and stand just next to the pool.",
+      "video": "../replays/media/image2nav/1053_whole.mp4",
+      "map": "../replays/judgements/image2nav/1053_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Cross the selected first physical doorway P02, then turn left into the corridor toward the second door."
+        },
+        {
+          "id": "J2",
+          "text": "Cross the distinct second physical doorway P01 after the post-P02 left."
+        },
+        {
+          "id": "J3",
+          "text": "Actually STOP on the accessible poolside within 1.0m of the native pool body/rim footprint; facing is not specified."
+        }
+      ]
+    },
+    {
+      "caseId": "R06",
+      "scope": "WHOLE",
+      "instruction": "Go up the stairs to the next level and go down the hallway.  Turn into the room on the right and walk to the center of it.  Walk through the two columns on the right and stop in front of the horned animal head on the floor.",
+      "video": "../replays/media/etpnav/1458_whole.mp4",
+      "map": "../replays/judgements/etpnav/1458_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Ascend the complete next flight to the main-floor landing."
+        },
+        {
+          "id": "J2",
+          "text": "Follow the main-floor hallway beyond the stair recess."
+        },
+        {
+          "id": "J3",
+          "text": "Enter the selected room through its intended branch, with actual entry and all stated spatial constraints. No additional pre-entry angle is scored."
+        },
+        {
+          "id": "J4",
+          "text": "Walk into the middle depth of the lounge, across its available width."
+        },
+        {
+          "id": "J5",
+          "text": "Pass completely westward between the two selected columns; approaching or bypassing them does not count."
+        },
+        {
+          "id": "J6",
+          "text": "Stop within 1.5 m on the approach side of the floor animal head; no extra facing requirement. This destination is scored independently of earlier criterion outcomes."
+        }
+      ]
+    },
+    {
+      "caseId": "R07",
+      "scope": "WHOLE",
+      "instruction": "Leave the room, cross the hall and wait in the room next to the stairs.",
+      "video": "../replays/media/navila/907_whole.mp4",
+      "map": "../replays/judgements/navila/907_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Leave the room, cross the hall and wait in the room next to the stairs."
+        },
+        {
+          "id": "J2",
+          "text": "Leave the room, cross the hall and wait in the room next to the stairs."
+        },
+        {
+          "id": "J3",
+          "text": "Leave the room, cross the hall and wait in the room next to the stairs."
+        }
+      ]
+    },
+    {
+      "caseId": "R08",
+      "scope": "WHOLE",
+      "instruction": "Go to the plant\r\nGo to the rope\r\nGo to the steamroom door\r\nGo to the table.",
+      "video": "../replays/media/g3dlf/31_whole.mp4",
+      "map": "../replays/judgements/g3dlf/31_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Move closer to the first wall plant: reduce navigable distance by at least 0.25 m and 10%. The initial stance is already near it; stationary proximity alone does not earn this movement. No facing requirement."
+        },
+        {
+          "id": "J2",
+          "text": "Reach the pale floor arrangement just beyond the first doorway, within1.5m of either selected floor feature. Original word rope is retained; semantic identity is uncertain, not bathrobe."
+        },
+        {
+          "id": "J3",
+          "text": "Reach the actual open massage-room doorwayP05 crossed by the expert, within1.5m of its measured finite physical frame. No required STOP or crossing; closed wood127 is not this referent."
+        },
+        {
+          "id": "J4",
+          "text": "Finish with an actual STOP within 1.5 m of the massage-table footprint. No facing or particular table side is specified."
+        }
+      ]
+    },
+    {
+      "caseId": "R09",
+      "scope": "WHOLE",
+      "instruction": "Facing the curio cabinet, enter the bedroom to the left. Walk past the bed into the bathroom. Wait by the bathroom vanity.",
+      "video": "../replays/media/astra/539_whole.mp4",
+      "map": "../replays/judgements/astra/539_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Enter the selected bedroom to the left in the curio-cabinet reference frame by body-crossing its doorway. No left-turn command is implied."
+        },
+        {
+          "id": "J2",
+          "text": "Pass the full bed eastward along its foot-side aisle toward the bathroom, clearing the far bed face by 0.1 m within 1.6 m of its footprint."
+        },
+        {
+          "id": "J3",
+          "text": "Body-cross the selected bathroom doorway beyond the bed, independently of the bed-pass score."
+        },
+        {
+          "id": "J4",
+          "text": "Issue STOP within 1.25 m of the actual full bathroom vanity footprint. Facing and earlier scores are not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R10",
+      "scope": "WHOLE",
+      "instruction": "With the low stone or concrete barrier behind you, walk parallel to the board covering the floor and turn left before reaching the end. Move forward to leave the wooden flooring and when on the stone flooring, turn right and stand in front of the doors leading out of the room.",
+      "video": "../replays/media/streamvln/1484_whole.mp4",
+      "map": "../replays/judgements/streamvln/1484_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Walk east parallel to the wooden floorboards along the complete southern aisle, with the actual low stone barrier to the west behind that travel direction. A continuous eastbound aisle run of at least 1 m establishes this path; initial heading preparation is allowed."
+        },
+        {
+          "id": "J2",
+          "text": "Before reaching the eastern end wall, turn left within the complete wooden-floor area and advance at least 0.25 m north toward the stone floor. Allow 3–180 degree left turns across the full usable wood deck, rather than at one expert pivot."
+        },
+        {
+          "id": "J3",
+          "text": "Leave the selected southern wooden flooring. Its full measured material extent, native holes and boundary survey allowance are used; merely advancing while remaining on the wooden deck does not complete this event."
+        },
+        {
+          "id": "J4",
+          "text": "Once on the actual stone flooring, turn right and advance at least 0.25 m east. Allow 3–180 degree right turns anywhere across the complete connected central stone floor. A right turn still on the wood does not satisfy this condition."
+        },
+        {
+          "id": "J5",
+          "text": "Issue STOP on the accessible western front side of the actual eastern doors, within 1.5 m horizontal distance of their footprint and facing the doors within 60 degrees. Crossing the doors is not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R11",
+      "scope": "WHOLE",
+      "instruction": "Walk past the kitchen counter and sofa area towards the next room ahead. Walk through the entry and down the hall passing a shelf and room with couches. Turn the corner and walk down the hall past a picture with letters on it. Walk into the room at the end of the hall that has wall paper with stereos on it and a desk area with a stereo on top.",
+      "video": "../replays/media/etpnav/862_whole.mp4",
+      "map": "../replays/judgements/etpnav/862_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Walk west past the initial kitchen sink counter, clearing its full west edge by 0.05 m within 1.5 m horizontal gap. The source starts alongside this counter; a start already past it does not count."
+        },
+        {
+          "id": "J2",
+          "text": "Continue west past the initial sofa frontage, clearing its west edge by 0.05 m within 1.5 m horizontal gap. No entry into the lounge is required."
+        },
+        {
+          "id": "J3",
+          "text": "Reduce navigable distance to the next white-couch room by at least 1.5 m. Towards requires meaningful approach, without requiring entry, a fixed final bearing or a near-radius arrival."
+        },
+        {
+          "id": "J4",
+          "text": "Pass through the selected physical entry P04 from the initial kitchen/lounge section into the western front hall. Clear the finite aperture with the body; no extra advance distance is required."
+        },
+        {
+          "id": "J5",
+          "text": "Walk west along the hall past the selected display shelf, clearing its west edge by 0.05 m within 1.5 m horizontal gap. The adjoining couch room is a passing context reference, not a required room entry."
+        },
+        {
+          "id": "J6",
+          "text": "Continue around the physical corner and south along the hall past the wall print with letters, clearing its south edge by 0.05 m within 1.5 m horizontal gap. No signed turn angle is added."
+        },
+        {
+          "id": "J7",
+          "text": "Enter the room identified by stereo-pattern wallpaper and the desk stereo. Use the full verified native room floor. STOP, facing and prior judgement scores are not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R12",
+      "scope": "WHOLE",
+      "instruction": "Walk past the stairs into the sitting area. Wait on the other side of the sitting area near the exterior doors.",
+      "video": "../replays/media/etpnav/695_whole.mp4",
+      "map": "../replays/judgements/etpnav/695_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Walk past the visible staircase and enter the furnished sitting area."
+        },
+        {
+          "id": "J2",
+          "text": "Reach the opposite side of the sitting area and STOP near the far exterior double doors."
+        }
+      ]
+    },
+    {
+      "caseId": "R13",
+      "scope": "WHOLE",
+      "instruction": "Turn around and walk across the patio to the other side. Stop on the other side of the white table facing the yard and the brick wall.",
+      "video": "../replays/media/uninavid/903_whole.mp4",
+      "map": "../replays/judgements/uninavid/903_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Turn around and walk across the patio to the other side."
+        },
+        {
+          "id": "J2",
+          "text": "Stop on the other side of the white table facing the yard and the brick wall."
+        }
+      ]
+    },
+    {
+      "caseId": "R14",
+      "scope": "WHOLE",
+      "instruction": "Walk past the embroidered ottoman the right. Walk past the bottom of the stairs on the left. Wait at the wooden stick leaning on the frame of the french doors.",
+      "video": "../replays/media/image2nav/1745_whole.mp4",
+      "map": "../replays/judgements/image2nav/1745_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Pass the selected embroidered ottoman with it on the travel RIGHT; no stair ascent or door traversal is required."
+        },
+        {
+          "id": "J2",
+          "text": "Pass the selected physical stairfoot with it on the travel LEFT; no stair ascent or door traversal is required."
+        },
+        {
+          "id": "J3",
+          "text": "Actually STOP within1.5m of the isolated timber post in front of the French doors. The doorframe and the thin rod beside it are not the target. Facing and door crossing are not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R15",
+      "scope": "WHOLE",
+      "instruction": "Walk out the door and take your first left, then take another left till you are walking through the doorway all the way to the left. Walk straight, right before you reach the bed.",
+      "video": "../replays/media/uninavid/1636_whole.mp4",
+      "map": "../replays/judgements/uninavid/1636_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Leave the starting bathroom through its actual east opening P07, clearing the finite aperture with the body. No extra travel beyond the frame is required."
+        },
+        {
+          "id": "J2",
+          "text": "At the bathroom exit, take the first left branch into the southbound hall and advance at least 0.25 m along it. Use the complete northern hall junction plus the physical doorway-body allowance, with broad 3–180 degree turns."
+        },
+        {
+          "id": "J3",
+          "text": "In the full lower hall junction, take the next left toward the selected western bedroom doorway and advance at least 0.25 m west. Allow broad 3–180 degree turns and harmless approach steering; no previous judgement score is required."
+        },
+        {
+          "id": "J4",
+          "text": "Go through the actual leftmost bedroom opening P06 from the hallway side, clearing its finite aperture with the body. The neighboring lower bedroom door P05 does not substitute."
+        },
+        {
+          "id": "J5",
+          "text": "Finish in the highlighted bedroom forecourt before reaching the actual bed, across the full usable width between its near face and the room entrance. No third right turn, facing direction, exact endpoint or separate STOP-action condition is added."
+        }
+      ]
+    },
+    {
+      "caseId": "R16",
+      "scope": "WHOLE",
+      "instruction": "Walk forward along the railing to the balcony. Go past the cabinet on your left. Stop on the rug before you pass the first bed.",
+      "video": "../replays/media/streamvln/620_whole.mp4",
+      "map": "../replays/judgements/streamvln/620_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Advance along the selected upper railing into the balcony corridor and beyond its far end."
+        },
+        {
+          "id": "J2",
+          "text": "Pass the selected tall cabinet on the route-left side along the upper corridor."
+        },
+        {
+          "id": "J3",
+          "text": "Actually STOP on the visible brown rug anywhere before passing the first bed, including the rug beside its near-to-far extent; returning after passing the bed does not count."
+        }
+      ]
+    },
+    {
+      "caseId": "R17",
+      "scope": "WHOLE",
+      "instruction": "With the tapestry and large white vase behind you, walk straight down the hallway with all the windows.  Stop when a sitting room appears on your right.  Stop in the middle of the hallway in front of the opening to this room.",
+      "video": "../replays/media/astra/879_whole.mp4",
+      "map": "../replays/judgements/astra/879_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Issue STOP in the central half of the gallery width, directly in front of the full selected sitting-room mouth. Stay in the hallway. No room entry, doorway crossing or final facing is requested."
+        }
+      ]
+    },
+    {
+      "caseId": "R18",
+      "scope": "WHOLE",
+      "instruction": "Walk across the room, keeping the railing on your left.  Once you reach the sitting area, stop in front of the abacus on the right side of the first stuffed chair.",
+      "video": "../replays/media/lightnav0/783_whole.mp4",
+      "map": "../replays/judgements/lightnav0/783_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Cross the loft into the north sitting area, with the railing on your left when walking starts and when entering the sitting area."
+        },
+        {
+          "id": "J2",
+          "text": "Stop within 1.5 m of the abacus beside the first upholstered chair, facing the abacus within 60 degrees."
+        }
+      ]
+    },
+    {
+      "caseId": "R19",
+      "scope": "WHOLE",
+      "instruction": "Face the wall with the large painting and four chairs.  Walk to the right of the chairs though the open door. Walk straight through the room and stop in the doorway.",
+      "video": "../replays/media/navila/1652_whole.mp4",
+      "map": "../replays/judgements/navila/1652_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Before starting to walk, face the large-painting/four-chair wall within a broad 60-degree cone of its scene-normal direction. Either preparation rotation direction is allowed; later walking may turn toward the door. Then cross the actual opening to the right of the chair group into the next room, without extra post-door travel."
+        },
+        {
+          "id": "J2",
+          "text": "Walk through the room to its opposite P02 opening and issue STOP inside its full physical passage. The independently measured frame is 1.30 m deep, fills the complete varying width, and keeps the existing body and survey allowances. No extra crossing, final facing or previous judgement-score prerequisite."
+        }
+      ]
+    },
+    {
+      "caseId": "R20",
+      "scope": "WHOLE",
+      "instruction": "Talk through the double doors into the room with the small fountain and the chandelier. Then make a left near the stairs and walk into the dining room.",
+      "video": "../replays/media/g3dlf/1002_whole.mp4",
+      "map": "../replays/judgements/g3dlf/1002_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Pass through the selected P20 double doorway from the pink room into the tiled foyer identified by its small fountain and chandelier. Actual body crossing is enough; no arbitrary extra advance or STOP is required."
+        },
+        {
+          "id": "J2",
+          "text": "Make a left maneuver in the main upper stair landing, then enter the full dining room. The main landing lies east of the original foyer-entry west jamb; the western fountain alcove is excluded. The turn has no prescribed target angle. Initial pink-room turning, final STOP, facing and earlier judgement PASS are not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R21",
+      "scope": "WHOLE",
+      "instruction": "Exit the kitchen, enter the living room, wait between the pink couch and kitchen island.",
+      "video": "../replays/media/navid/290_whole.mp4",
+      "map": "../replays/judgements/navid/290_whole.png",
+      "requirements": [
+        {
+          "id": "J2",
+          "text": "wait between the pink couch and kitchen island."
+        }
+      ]
+    },
+    {
+      "caseId": "R22",
+      "scope": "WHOLE",
+      "instruction": "Facing the toilet, walk through the door on the left. Make a right and walk through the doorway across the room. Make a left and walk down the hallway. Turn right at the next opening and stop before the kitchen island on the right.",
+      "video": "../replays/media/streamvln/1537_whole.mp4",
+      "map": "../replays/judgements/streamvln/1537_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Body-cross the actual left bathroom door into the workroom. Left is defined while facing the actual toilet; the introductory facing reference is not a new facing action."
+        },
+        {
+          "id": "J2",
+          "text": "Turn right3–180degrees in the workroom and body-cross the actual doorway across it into the picture hallway. J1 score is not a prerequisite."
+        },
+        {
+          "id": "J3",
+          "text": "After the physical door329 boundary, turn left3–180degrees and advance at least0.25m north along the hallway. The crossing supplies local context; the new left/outgoing task is independent of J2 score."
+        },
+        {
+          "id": "J4",
+          "text": "At the next north opening, cross into the gallery, turn right3–180degrees and advance at least0.25m west toward the kitchen bar. The turn may begin after the aperture; no preceding score is required."
+        },
+        {
+          "id": "J5",
+          "text": "Issue STOP on the east approach side before the kitchen island: front offset0–1.5m and lateral gap at most1.25m from its full footprint. Final heading is unrestricted; earlier scores are not prerequisites."
+        }
+      ]
+    },
+    {
+      "caseId": "R23",
+      "scope": "WHOLE",
+      "instruction": "Walk past the kitchen counter and sofa area towards the next room ahead. Walk through the entry and down the hall passing a shelf and room with couches. Turn the corner and walk down the hall past a picture with letters on it. Walk into the room at the end of the hall that has wall paper with stereos on it and a desk area with a stereo on top.",
+      "video": "../replays/media/streamvln/862_whole.mp4",
+      "map": "../replays/judgements/streamvln/862_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Walk west past the initial kitchen sink counter, clearing its full west edge by 0.05 m within 1.5 m horizontal gap. The source starts alongside this counter; a start already past it does not count."
+        },
+        {
+          "id": "J2",
+          "text": "Continue west past the initial sofa frontage, clearing its west edge by 0.05 m within 1.5 m horizontal gap. No entry into the lounge is required."
+        },
+        {
+          "id": "J3",
+          "text": "Reduce navigable distance to the next white-couch room by at least 1.5 m. Towards requires meaningful approach, without requiring entry, a fixed final bearing or a near-radius arrival."
+        },
+        {
+          "id": "J4",
+          "text": "Pass through the selected physical entry P04 from the initial kitchen/lounge section into the western front hall. Clear the finite aperture with the body; no extra advance distance is required."
+        },
+        {
+          "id": "J5",
+          "text": "Walk west along the hall past the selected display shelf, clearing its west edge by 0.05 m within 1.5 m horizontal gap. The adjoining couch room is a passing context reference, not a required room entry."
+        },
+        {
+          "id": "J6",
+          "text": "Continue around the physical corner and south along the hall past the wall print with letters, clearing its south edge by 0.05 m within 1.5 m horizontal gap. No signed turn angle is added."
+        },
+        {
+          "id": "J7",
+          "text": "Enter the room identified by stereo-pattern wallpaper and the desk stereo. Use the full verified native room floor. STOP, facing and prior judgement scores are not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R24",
+      "scope": "WHOLE",
+      "instruction": "Turn right and wait in the entryway of the bedroom.",
+      "video": "../replays/media/lightnav0/1645_whole.mp4",
+      "map": "../replays/judgements/lightnav0/1645_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "At the full lower hallway junction, turn right toward the selected eastern bedroom entrance and advance at least 0.25 m east. Allow broad 3–180 degree turns and harmless approach steering; the initial look in the northern foyer is not this branch."
+        },
+        {
+          "id": "J2",
+          "text": "Issue STOP within the full measured bedroom entryway P16: its complete aperture width and asymmetric 0.80 m structural depth, with separate body and survey allowances. No full doorway crossing, deeper bedroom entry, final facing or previous turn score is required."
+        }
+      ]
+    },
+    {
+      "caseId": "R25",
+      "scope": "WHOLE",
+      "instruction": "With the stairs leading upwards behind you and to your right, exit the room though the doorway ahead of you, then turn left. Continue forward, descending three steps and exit through the doorway ahead of you. Descend three more steps and then stop.",
+      "video": "../replays/media/uninavid/1348_whole.mp4",
+      "map": "../replays/judgements/uninavid/1348_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Exit the starting room through physical P02 and turn left into the upper hall."
+        },
+        {
+          "id": "J2",
+          "text": "Descend the first selected F12 stair flight to intermediate landing L1."
+        },
+        {
+          "id": "J3",
+          "text": "Cross the physical intermediate P01 doorway after the first descent."
+        },
+        {
+          "id": "J4",
+          "text": "Descend the selected F01 toward the assumed counted-step expert target and STOP within 0.12 m in XYZ; no independent tread index is claimed."
+        }
+      ]
+    },
+    {
+      "caseId": "R26",
+      "scope": "WHOLE",
+      "instruction": "Walk out of the bedroom and take a right into the bathroom. In the bathroom take your first right  into the water closet and stop in front of the door.",
+      "video": "../replays/media/image2nav/104_whole.mp4",
+      "map": "../replays/judgements/image2nav/104_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Leave the selected bedroom across its boundary. No later score is required."
+        },
+        {
+          "id": "J2",
+          "text": "Enter the selected bathroom after a local right turn of3–180 degrees; earlier bedroom-exit score is not a prerequisite."
+        },
+        {
+          "id": "J3",
+          "text": "Take the first right-side toilet doorway inside the bathroom and clear P31 with the robot body after a local right turn of3–180 degrees. P32 is the later alternative."
+        },
+        {
+          "id": "J4",
+          "text": "Issue STOP within0.75m of the finite P31 aperture, on its water-closet side. No previous Judgement PASS is required."
+        }
+      ]
+    },
+    {
+      "caseId": "R27",
+      "scope": "WHOLE",
+      "instruction": "Exit out the door to the left side of the room. Once out turn left and enter the double wood doors. Once inside the room, stop at the end of the reception desk.",
+      "video": "../replays/media/navid/982_whole.mp4",
+      "map": "../replays/judgements/navid/982_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Exit the selected left physical door and make the instructed left turn into the hall."
+        },
+        {
+          "id": "J2",
+          "text": "Enter the destination lounge through its paired wooden doors."
+        },
+        {
+          "id": "J3",
+          "text": "Stop in the complete accessible aisle at the entrance-side short end of the long reception counter; no facing condition. Arrival height follows the connected native 3D entrance support, not a single horizontal floor plane."
+        }
+      ]
+    },
+    {
+      "caseId": "R28",
+      "scope": "WHOLE",
+      "instruction": "Exit and the bathroom and turn left.  Walk past the white rug and into the bedroom. Stop at the nightstand with the round clock and the lamp by the bed.",
+      "video": "../replays/media/streamvln/697_whole.mp4",
+      "map": "../replays/judgements/streamvln/697_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Exit the actual bathroom through its selected doorway, then turn left and make forward progress into the dressing passage."
+        },
+        {
+          "id": "J2",
+          "text": "Pass the full far edge of the measured white rug toward the bedroom; the entire closet floor is not the rug."
+        },
+        {
+          "id": "J3",
+          "text": "Enter the selected bedroom through its physical doorway with full body clearance."
+        },
+        {
+          "id": "J4",
+          "text": "Stop within1.5m of the selected near nightstand carrying the round clock and lamp. The far bedside nightstand is not the target."
+        }
+      ]
+    },
+    {
+      "caseId": "R29",
+      "scope": "WHOLE",
+      "instruction": "TURN RIGHT TO FACE THE END OF THE BED AND WALK TOWARDS THE CHAIR, TURN RIGHT AND WALK TOWARDS THE OPEN DOOR AND THE HALLWAY, WALK ACROSS THE HALLWAY AND TO THE NEXT OPEN DOORWAY, WALK THROUGH THE DOOR AND INTO THE CLOSET.",
+      "video": "../replays/media/etpnav/149_whole.mp4",
+      "map": "../replays/judgements/etpnav/149_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Turn right to face the native bed-foot reference as walking begins, then make substantial progress toward the selected chair. Rotation is an adjunct, not a fixed expert-angle score."
+        },
+        {
+          "id": "J2",
+          "text": "Beside the approached chair, make the second right turn3–180 degrees and commit toward the hall. Initial orientation far from the chair is not a substitute."
+        },
+        {
+          "id": "J3",
+          "text": "Enter the actual cross hallway between bedroom and closet, independently of chair/turn scores."
+        },
+        {
+          "id": "J4",
+          "text": "Approach the finite open closet doorway to within1.5m after making progress toward it; do not require an arbitrary0.5m doorstep stop."
+        },
+        {
+          "id": "J5",
+          "text": "Clear the selected wooden closet doorway with the robot body into the closet side. Earlier hallway/approach scores do not gate this event."
+        }
+      ]
+    },
+    {
+      "caseId": "R30",
+      "scope": "WHOLE",
+      "instruction": "Go out of the bedroom into the hall  Go to the bedroom door to the right  Face the bed.",
+      "video": "../replays/media/astra/258_whole.mp4",
+      "map": "../replays/judgements/astra/258_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Leave the coloured-bed bedroom through its hallway doorway."
+        },
+        {
+          "id": "J2",
+          "text": "Stop by the right-hand white-bedroom doorway and face its bed, within 1.5 m of the finite doorway and 60 degrees of the bed direction."
+        }
+      ]
+    },
+    {
+      "caseId": "R31",
+      "scope": "WHOLE",
+      "instruction": "Walk through the sitting area and wait under the stairs next to the railing.",
+      "video": "../replays/media/streamvln/297_whole.mp4",
+      "map": "../replays/judgements/streamvln/297_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Enter and traverse the full native sitting area 1_6 from the dining side to its opposite stair-side exit."
+        },
+        {
+          "id": "J2",
+          "text": "Stop under the high end of original staircase F01 and within 1.35 m of its adjacent selected railing; no stair ascent or facing requirement."
+        }
+      ]
+    },
+    {
+      "caseId": "R32",
+      "scope": "WHOLE",
+      "instruction": "Facing the toilet, walk through the door on the left. Make a right and walk through the doorway across the room. Make a left and walk down the hallway. Turn right at the next opening and stop before the kitchen island on the right.",
+      "video": "../replays/media/dualvln/1537_whole.mp4",
+      "map": "../replays/judgements/dualvln/1537_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Body-cross the actual left bathroom door into the workroom. Left is defined while facing the actual toilet; the introductory facing reference is not a new facing action."
+        },
+        {
+          "id": "J2",
+          "text": "Turn right3–180degrees in the workroom and body-cross the actual doorway across it into the picture hallway. J1 score is not a prerequisite."
+        },
+        {
+          "id": "J3",
+          "text": "After the physical door329 boundary, turn left3–180degrees and advance at least0.25m north along the hallway. The crossing supplies local context; the new left/outgoing task is independent of J2 score."
+        },
+        {
+          "id": "J4",
+          "text": "At the next north opening, cross into the gallery, turn right3–180degrees and advance at least0.25m west toward the kitchen bar. The turn may begin after the aperture; no preceding score is required."
+        },
+        {
+          "id": "J5",
+          "text": "Issue STOP on the east approach side before the kitchen island: front offset0–1.5m and lateral gap at most1.25m from its full footprint. Final heading is unrestricted; earlier scores are not prerequisites."
+        }
+      ]
+    },
+    {
+      "caseId": "R33",
+      "scope": "WHOLE",
+      "instruction": "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs.  Go through the open door at the top of the stairs and enter the bedroom.  Stop after entering this bedroom.",
+      "video": "../replays/media/dualvln/1567_whole.mp4",
+      "map": "../replays/judgements/dualvln/1567_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs."
+        },
+        {
+          "id": "J2",
+          "text": "With the foot of the bed behind you, exit the bedroom through the door on the left and walk to the top of the stairs."
+        },
+        {
+          "id": "J3",
+          "text": "Go through the open door at the top of the stairs and enter the bedroom.  Stop after entering this bedroom."
+        },
+        {
+          "id": "J4",
+          "text": "Go through the open door at the top of the stairs and enter the bedroom.  Stop after entering this bedroom."
+        }
+      ]
+    },
+    {
+      "caseId": "R34",
+      "scope": "WHOLE",
+      "instruction": "Walk up the steps and turn left.  Wait by the wooden pillar next to the stairs.",
+      "video": "../replays/media/omninav/1553_whole.mp4",
+      "map": "../replays/judgements/omninav/1553_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Ascend F00 from lower Lm1 to upper L0entry."
+        },
+        {
+          "id": "J2",
+          "text": "After ascending, turn LEFT near the stair-side pillar and advance into its aisle."
+        },
+        {
+          "id": "J3",
+          "text": "STOP near the selected wooden pillar beside the stairs."
+        }
+      ]
+    },
+    {
+      "caseId": "R35",
+      "scope": "WHOLE",
+      "instruction": "Enter the bedroom. Turn right and exit the bedroom using the door on the right. Go straight, pass the stairs. Continue straight until you enter a bedroom. Wait near the entrance.",
+      "video": "../replays/media/navid/1405_whole.mp4",
+      "map": "../replays/judgements/navid/1405_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Enter the actual first large bedroom from the initial dressing-side threshold."
+        },
+        {
+          "id": "J2",
+          "text": "Inside the first bedroom, turn right and fully exit via the actual right-hand P20 door into the stair hall. The local turn is anchored to that bedroom, with a broad 1–175 degree allowance."
+        },
+        {
+          "id": "J3",
+          "text": "Continue straight past the actual upper stair opening at this floor; descending is not required."
+        },
+        {
+          "id": "J4",
+          "text": "Actually enter the different bedroom straight ahead beyond the stairs. Near the entrance alone does not satisfy the explicit room-entry instruction."
+        },
+        {
+          "id": "J5",
+          "text": "STOP near the selected final-bedroom entrance, within 1.5 m of its finite aperture. No facing or full frame crossing is required for this separate wait condition."
+        }
+      ]
+    },
+    {
+      "caseId": "R36",
+      "scope": "WHOLE",
+      "instruction": "Go down the hallway to the right of the four pictures side of the hallway, turn right into the first archway and go straight, at the end of the hallway turn right and take a step into the room and stop.",
+      "video": "../replays/media/navid/1464_whole.mp4",
+      "map": "../replays/judgements/navid/1464_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Turn right3–180degrees at the first right-hand arch from the main gallery, and body-enter the narrow picture corridor. The four framed pictures identify the approach side; no isolated initial yaw is required."
+        },
+        {
+          "id": "J2",
+          "text": "Reach the complete-width terminal widening of the narrow hallway beside its cabinet and right-hand craft-room door."
+        },
+        {
+          "id": "J3",
+          "text": "At the hallway end, turn right3–180degrees and body-cross the selected craft-room doorway. An earlier hallway score is not a prerequisite."
+        },
+        {
+          "id": "J4",
+          "text": "Take the entry step and issue STOP inside the craft room. This does not prescribe an exact step length, facing, or extra metre after the door."
+        }
+      ]
+    },
+    {
+      "caseId": "R37",
+      "scope": "WHOLE",
+      "instruction": "Go left around the wooden barrier and stop once you reach the wooden barrier on the opposite corner.",
+      "video": "../replays/media/image2nav/1584_whole.mp4",
+      "map": "../replays/judgements/image2nav/1584_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Go around the western end of the starting wooden barrier by turning left in the full northwestern connecting bay, then advancing at least 0.25 m south. Allow 3–180 degree left turns within 1.5 m of the barrier end face. Initial heading preparation far from that end does not complete this event."
+        },
+        {
+          "id": "J2",
+          "text": "Issue STOP within 1.5 m horizontal distance of the actual southern wooden barrier at the opposite corner, with local navigable access. The target is the continuous wooden barrier, not an individual podium. No required side, facing direction or crossing is imposed."
+        }
+      ]
+    },
+    {
+      "caseId": "R38",
+      "scope": "WHOLE",
+      "instruction": "Walk all the way to the bottom on both flight of stairs, Walk straigh the the hallway to your left, and stop right before the rug.,.",
+      "video": "../replays/media/dualvln/1532_whole.mp4",
+      "map": "../replays/judgements/dualvln/1532_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Finish the current flight and descend the second flight to the basement bottom, passing the intermediate landing."
+        },
+        {
+          "id": "J2",
+          "text": "Advance along the selected bottom hallway toward the red rug by at least 0.5 m."
+        },
+        {
+          "id": "J3",
+          "text": "Stop on the hallway side before the visible near edge of the red rug, within 1.5 m. No facing requirement. This destination is scored independently of earlier criterion outcomes."
+        }
+      ]
+    },
+    {
+      "caseId": "R39",
+      "scope": "WHOLE",
+      "instruction": "Walk past closet doors. Walk through kitchen. Wait at dining room table.",
+      "video": "../replays/media/streamvln/27_whole.mp4",
+      "map": "../replays/judgements/streamvln/27_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Pass the complete closet-door frontage toward the kitchen, beyond its east end while staying within 1.5 m. Starting alongside is allowed; starting already beyond the far end is not."
+        },
+        {
+          "id": "J2",
+          "text": "Traverse the kitchen from its west entrance to its east end: enter and leave the native kitchen with at least 6.75 m eastward progress inside that visit. Entering and returning through the same end does not count."
+        },
+        {
+          "id": "J3",
+          "text": "Issue STOP within 1.5 m horizontal distance of the dining-room table. Any accessible table side is accepted; no final-facing or earlier-score requirement."
+        }
+      ]
+    },
+    {
+      "caseId": "R40",
+      "scope": "WHOLE",
+      "instruction": "Put the stairs behind you, and walk through the door in front of you. Turn left, and walk through that door. Go straight and stand just next to the pool.",
+      "video": "../replays/media/uninavid/1053_whole.mp4",
+      "map": "../replays/judgements/uninavid/1053_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Cross the selected first physical doorway P02, then turn left into the corridor toward the second door."
+        },
+        {
+          "id": "J2",
+          "text": "Cross the distinct second physical doorway P01 after the post-P02 left."
+        },
+        {
+          "id": "J3",
+          "text": "Actually STOP on the accessible poolside within 1.0m of the native pool body/rim footprint; facing is not specified."
+        }
+      ]
+    },
+    {
+      "caseId": "R41",
+      "scope": "WHOLE",
+      "instruction": "Walk through the doorway into the hall.  Cross the hall and enter the door to the right of the Curtis Wilson Cost painting that is hanging on the wall. Walk past the drawers and shelves and wait.",
+      "video": "../replays/media/panovln/215_whole.mp4",
+      "map": "../replays/judgements/panovln/215_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Walk through the doorway into the hall.  Cross the hall"
+        },
+        {
+          "id": "J2",
+          "text": "enter the door to the right of the Curtis Wilson Cost painting that is hanging on the wall."
+        },
+        {
+          "id": "J3",
+          "text": "Walk past the drawers and shelves and wait."
+        }
+      ]
+    },
+    {
+      "caseId": "R42",
+      "scope": "WHOLE",
+      "instruction": "Go left around the wooden barrier and stop once you reach the wooden barrier on the opposite corner.",
+      "video": "../replays/media/lavira/1584_whole.mp4",
+      "map": "../replays/judgements/lavira/1584_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Go around the western end of the starting wooden barrier by turning left in the full northwestern connecting bay, then advancing at least 0.25 m south. Allow 3–180 degree left turns within 1.5 m of the barrier end face. Initial heading preparation far from that end does not complete this event."
+        },
+        {
+          "id": "J2",
+          "text": "Issue STOP within 1.5 m horizontal distance of the actual southern wooden barrier at the opposite corner, with local navigable access. The target is the continuous wooden barrier, not an individual podium. No required side, facing direction or crossing is imposed."
+        }
+      ]
+    },
+    {
+      "caseId": "R43",
+      "scope": "WHOLE",
+      "instruction": "Go through the doorway opposite outside. Go through the doorway next to the art on the wall and stop in front of the closet.",
+      "video": "../replays/media/panovln/1524_whole.mp4",
+      "map": "../replays/judgements/panovln/1524_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Pass through the first actual doorway P12 out of the starting utility room, clearing the finite aperture with the body. The outside reference identifies the door; it does not require going outdoors or travelling an extra distance."
+        },
+        {
+          "id": "J2",
+          "text": "Go through the actual bedroom doorway P11 beside the purple wall artwork, clearing its finite aperture with the body. The first utility-room door and the later closet opening do not substitute."
+        },
+        {
+          "id": "J3",
+          "text": "Issue STOP on the bedroom side in front of the actual closet opening P13, within 1.5 m horizontal distance of its finite aperture and with local physical access. Face into its front half-space, allowing up to 90 degrees from the inward front normal. Entering the closet or matching the expert point is not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R44",
+      "scope": "WHOLE",
+      "instruction": "Walk past the chairs and Jacuzzi tub. Walk right up the stairs through the doorway. Walk up the stairs and turn right. Stop in the doorway.",
+      "video": "../replays/media/lightnav0/1292_whole.mp4",
+      "map": "../replays/judgements/lightnav0/1292_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Pass the chairs while continuing beside the Jacuzzi on the same local path."
+        },
+        {
+          "id": "J2",
+          "text": "Ascend the first selected F01 flight from the lower pool apron to intermediate landing L1."
+        },
+        {
+          "id": "J3",
+          "text": "Pass through the selected intermediate doorway P01 after the first ascent."
+        },
+        {
+          "id": "J4",
+          "text": "Ascend the distinct second F12 flight to the upper raised hall."
+        },
+        {
+          "id": "J5",
+          "text": "After the second ascent, turn right at the selected upper doorway and STOP within its measured full-width physical opening; no passage through into the room or final facing is required."
+        }
+      ]
+    },
+    {
+      "caseId": "R45",
+      "scope": "WHOLE",
+      "instruction": "Walk through double doors into the house. Continue around the dining table and through the entry way to the next room. Walk up to the couch and armchairs surrounding a coffee table.",
+      "video": "../replays/media/uninavid/168_whole.mp4",
+      "map": "../replays/judgements/uninavid/168_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Walk through double doors into the house."
+        },
+        {
+          "id": "J2",
+          "text": "Continue around the dining table and through the entry way to the next room. Walk up to the couch and armchairs surrounding a coffee table."
+        },
+        {
+          "id": "J3",
+          "text": "Continue around the dining table and through the entry way to the next room. Walk up to the couch and armchairs surrounding a coffee table."
+        },
+        {
+          "id": "J4",
+          "text": "Continue around the dining table and through the entry way to the next room. Walk up to the couch and armchairs surrounding a coffee table."
+        }
+      ]
+    },
+    {
+      "caseId": "R46",
+      "scope": "WHOLE",
+      "instruction": "Move forward past the television on the wall, continue forward until you reach the potted plant and a door.",
+      "video": "../replays/media/astra/919_whole.mp4",
+      "map": "../replays/judgements/astra/919_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Pass the wall-mounted TV toward the glazed outside frontage; clear its far edge while within1.5m."
+        },
+        {
+          "id": "J2",
+          "text": "Finish within1.5m of the selected potted-plant footprint with local access. STOP is not required."
+        },
+        {
+          "id": "J3",
+          "text": "Approach the selected glass outside door by at least0.5m; finish within1.5m of its finite aperture. No crossing, side or STOP requirement."
+        }
+      ]
+    },
+    {
+      "caseId": "R47",
+      "scope": "WHOLE",
+      "instruction": "Keeping the closed door to your rear, traverse the long carpet until you walk passed the stairway leading up. You will then catch a glimpse of some stairs leading down and towards the outside. Go on and head down all of these stairs. Once at the bottom of the stairs, hang a right. Twist to the right and traverse the next set of stairs.Traveling quickly forward until your reach your destination of the display case. Stop moving until you are told next where to go.",
+      "video": "../replays/media/dualvln/1689_whole.mp4",
+      "map": "../replays/judgements/dualvln/1689_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "At first departure keep the selected closed door behind; follow the marked hall carpet westward and pass the selected upward stairway. The referenced upward flight need not be traversed."
+        },
+        {
+          "id": "J2",
+          "text": "Finish the first descent to the outside-door intermediate return."
+        },
+        {
+          "id": "J3",
+          "text": "Make the rightward switchback at the intermediate return and advance east into the next flight."
+        },
+        {
+          "id": "J4",
+          "text": "Descend the complete next flight to the basement floor."
+        },
+        {
+          "id": "J5",
+          "text": "Stop within1.5m of the selected glass display case beneath the painting. This destination is scored independently of earlier criterion outcomes."
+        }
+      ]
+    },
+    {
+      "caseId": "R48",
+      "scope": "WHOLE",
+      "instruction": "Walk to the other end of the room. Wait in the archway in front of the podium.",
+      "video": "../replays/media/panovln/650_whole.mp4",
+      "map": "../replays/judgements/panovln/650_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Reach the complete western end frontage of the choir room, beyond the western end of the southern bookstands. The highlighted space keeps the full native cross-aisle width and its northern and southern connections; it is an arrival event."
+        },
+        {
+          "id": "J2",
+          "text": "Issue STOP within the full physical column-screen opening in front of the stone podium. Use the measured 0.15 m frame depth and 0.99 m aperture, with a 0.10 m body radius, 0.10 m additional margin and 0.025 m survey uncertainty. Crossing the opening, reaching the podium or facing it is not required."
+        }
+      ]
+    },
+    {
+      "caseId": "R49",
+      "scope": "WHOLE",
+      "instruction": "Walk past the railings and over the square rug.  Keep following the railings and walk across the round rug that is in the 11 o'clock position from the end of the square rug.  Stop after passing over the round rug, just before some stairs going down.",
+      "video": "../replays/media/omninav/1050_whole.mp4",
+      "map": "../replays/judgements/omninav/1050_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Walk past the railings and over the square rug.  Keep following the railings"
+        },
+        {
+          "id": "J2",
+          "text": "walk across the round rug that is in the 11 o'clock position from the end of the square rug.  Stop after passing over the round rug, just before some stairs going down."
+        },
+        {
+          "id": "J3",
+          "text": "walk across the round rug that is in the 11 o'clock position from the end of the square rug.  Stop after passing over the round rug, just before some stairs going down."
+        }
+      ]
+    },
+    {
+      "caseId": "R50",
+      "scope": "WHOLE",
+      "instruction": "Move to the far left corner of the table\r\nProceed to the doorway to your right\r\nwalk into the kitchen with the stove on your right\r\nproceed forward until the fridge is on your left\r\nproceed forward once more until there is a small sink on your left and shelves on your right.",
+      "video": "../replays/media/astra/14_whole.mp4",
+      "map": "../replays/judgements/astra/14_whole.png",
+      "requirements": [
+        {
+          "id": "J1",
+          "text": "Reach within0.75m of the dining table far-left corner marked at its west/south vertex; another corner or an arbitrary table-near position does not count."
+        },
+        {
+          "id": "J2",
+          "text": "Approach the outer white-framed passage entrance beside the kitchen, P20. Reduce the distance to its full 1.2 m aperture by at least 0.25 m and come within 1.5 m with the opening on the right. No crossing or arrival at the deeper P12 door is required."
+        },
+        {
+          "id": "J3",
+          "text": "Enter the actual kitchen with the measured cooktop on the right in the westward kitchen-aisle frame. Its open room boundary is not an extra physical-door crossing."
+        },
+        {
+          "id": "J4",
+          "text": "Continue along the kitchen aisle until within1.5m of the silver refrigerator, on the left of the westward travel frame. No prior judgement score is required."
+        },
+        {
+          "id": "J5",
+          "text": "Finish within1.5m of the small western sink, with that sink on the left and the opposite open shelves on the right in the kitchen-aisle frame. This is a final position condition; no unmentioned facing or STOP command is imposed."
+        }
+      ]
+    }
+  ]
+}
