@@ -27,7 +27,7 @@
         <div class="evidence">
           <section class="panel instruction-panel"><div class="section-head"><h2>导航指令</h2><span id="scope" class="tag"></span></div><p id="instruction" lang="en"></p></section>
           <section class="panel video-panel"><div class="section-head"><h2>执行回放</h2><label class="speed-label">播放速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><video id="video" controls playsinline preload="metadata" aria-label="机器人视角与轨迹回放"></video><p id="media-error" class="error" hidden>视频加载失败，请重试。不要仅凭缺失的视频推测评级。</p><p class="hint">蓝线是专家参考路线，红线是实际执行；不要求复现参考路线。本轮只评 Whole 完整指令。可暂停、拖动进度条或减速查看。</p><button id="retry-video" class="text-button">重新加载视频</button></section>
-          <details class="panel geometry"><summary>查看场景与判据位置</summary><p class="hint">地图颜色区分空间或判据，不代表通过或失败。这里只展示判据定义，不展示自动判定。</p><a id="map-link" target="_blank" rel="noopener"><img id="map" loading="lazy" alt="本案例的场景几何与判据位置"></a><p id="map-error" class="error" hidden>场景图未能加载，请稍后重试。</p><ul id="requirements"></ul></details>
+          <section class="panel geometry" aria-labelledby="judgement-map-title"><h2 id="judgement-map-title">Judgement 图</h2><p class="hint">点击图片可打开原图放大。地图颜色区分空间或判据，不代表通过或失败。</p><a id="map-link" target="_blank" rel="noopener"><img id="map" loading="eager" alt="本案例的场景几何与判据位置"></a><p id="map-error" class="error" hidden>场景图未能加载，请稍后重试。</p><ul id="requirements"></ul></section>
         </div>
         <aside class="panel scoring">
           <h2>你的评级</h2><p class="muted">判断整次执行，不只看终点。</p>
